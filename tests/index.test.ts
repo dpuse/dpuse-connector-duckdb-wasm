@@ -49,7 +49,16 @@ vi.mock('@duckdb/duckdb-wasm', () => ({
 
 const DAY = 86_400_000;
 const NODE_LOCKS = navigator.locks; // Node's own Web Locks, which the tabs in a takeover share as browser tabs do.
-const PREVIEW_OPTIONS = { chunkSize: undefined, dataFormatId: undefined, encodingId: undefined, extension: undefined, mimeType: undefined, parserId: undefined, valueDelimiterId: undefined };
+const PREVIEW_OPTIONS = {
+    canReuseBytes: false,
+    chunkSize: undefined,
+    dataFormatId: undefined,
+    encodingId: undefined,
+    extension: undefined,
+    mimeType: undefined,
+    parserId: undefined,
+    valueDelimiterId: undefined
+};
 const QUERY_OPTIONS = { aggregates: [], columnConfigs: [], filters: [], groupColumnIndexes: [], limit: 1, offset: 0, path: 'sales', sorts: [] };
 const READ_OPTIONS = { chunkSize: 2, dataFormatId: 'unknown' as const, encodingId: undefined, parserId: undefined, valueDelimiterId: undefined };
 

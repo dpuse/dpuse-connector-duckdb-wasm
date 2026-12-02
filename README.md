@@ -97,7 +97,7 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 | Dependency                                                   |     Version     | License(s) | Document                                                                      |
 | :----------------------------------------------------------- | :-------------: | :--------- | :---------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.257     | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.257-LICENSE.txt)         |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.262     | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.262-LICENSE.txt)         |
 | [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) | 1.33.1-dev110.0 | MIT        | [LICENSE](licenses/downloads/@duckdb/duckdb-wasm@1.33.1-dev110.0-LICENSE.txt) |
 | [apache-arrow](https://github.com/apache/arrow)              |     17.0.0      | Apache-2.0 | [LICENSE](licenses/downloads/apache-arrow@17.0.0-LICENSE.txt)                 |
 | [flatbuffers](https://github.com/google/flatbuffers)         |    24.12.23     | Apache-2.0 | [LICENSE](licenses/downloads/flatbuffers@24.12.23-LICENSE.txt)                |
@@ -108,12 +108,12 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.257 — this month: 2026-11-28
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.262 — this month: 2026-12-02
     - **[valibot](https://github.com/open-circle/valibot)** 1.5.0 — 2 mths ago: 2026-09-09
 - **[@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm)** 1.33.1-dev110.0 — 1 mth ago: 2026-10-22
     - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
 - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
-    - **[tslib](https://github.com/Microsoft/tslib)** 2.8.1 — 24 mths ago: 2024-10-31 ⚠️ → latest: 2.9.1 — this month: 2026-10-30 ❗
+    - **[tslib](https://github.com/Microsoft/tslib)** 2.8.1 — 25 mths ago: 2024-10-31 ⚠️ → latest: 2.9.1 — 1 mth ago: 2026-10-30 ❗
     - **[flatbuffers](https://github.com/google/flatbuffers)** 24.12.23 — 23 mths ago: 2024-12-23 ⚠️ → latest: 25.9.23 — 14 mths ago: 2025-09-24 ⚠️ ❗
 
 <!-- DEPENDENCY_LICENSES_END -->
@@ -131,10 +131,10 @@ _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not gen
 | **All 3 files**                                                       | 33.2&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;8.3&nbsp;MB                                                 |
 | **dist/duckdb-base.wasm**                                             | 32.2&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;8.1&nbsp;MB&nbsp;·&nbsp;96.9%&nbsp;of&nbsp;the&nbsp;build   |
 | **dist/duckdb-browser-base.worker.js**                                | 777.7&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;191.9&nbsp;kB&nbsp;·&nbsp;2.3%&nbsp;of&nbsp;the&nbsp;build |
-| **dist/dpuse-connector-duckdb-wasm.es.js**                            | 271.9&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;58.3&nbsp;kB&nbsp;·&nbsp;0.8%&nbsp;of&nbsp;the&nbsp;build  |
-| &nbsp;&nbsp;&nbsp;&nbsp;apache-arrow → ipc/reader.mjs + 84 more       | `██████████████░░░░░░`&nbsp;67.8%&nbsp;·&nbsp;184.2&nbsp;kB                                    |
+| **dist/dpuse-connector-duckdb-wasm.es.js**                            | 272.0&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;58.3&nbsp;kB&nbsp;·&nbsp;0.8%&nbsp;of&nbsp;the&nbsp;build  |
+| &nbsp;&nbsp;&nbsp;&nbsp;apache-arrow → ipc/reader.mjs + 84 more       | `██████████████░░░░░░`&nbsp;67.7%&nbsp;·&nbsp;184.2&nbsp;kB                                    |
 | &nbsp;&nbsp;&nbsp;&nbsp;@duckdb/duckdb-wasm → dist/duckdb-browser.mjs | `██░░░░░░░░░░░░░░░░░░`&nbsp;9.0%&nbsp;·&nbsp;24.4&nbsp;kB                                      |
-| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts + 1 more                       | `██░░░░░░░░░░░░░░░░░░`&nbsp;8.6%&nbsp;·&nbsp;23.5&nbsp;kB                                      |
+| &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts + 1 more                       | `██░░░░░░░░░░░░░░░░░░`&nbsp;8.7%&nbsp;·&nbsp;23.6&nbsp;kB                                      |
 | &nbsp;&nbsp;&nbsp;&nbsp;@dpuse/dpuse-shared → dist/dpuse-shared.es.js | `█░░░░░░░░░░░░░░░░░░░`&nbsp;3.9%&nbsp;·&nbsp;10.7&nbsp;kB                                      |
 | &nbsp;&nbsp;&nbsp;&nbsp;flatbuffers → mjs/builder.js + 3 more         | `█░░░░░░░░░░░░░░░░░░░`&nbsp;3.6%&nbsp;·&nbsp;9.8&nbsp;kB                                       |
 | &nbsp;&nbsp;&nbsp;&nbsp;tslib → tslib.es6.mjs                         | `░░░░░░░░░░░░░░░░░░░░`&nbsp;0.9%&nbsp;·&nbsp;2.5&nbsp;kB                                       |

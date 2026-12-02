@@ -497,8 +497,11 @@ function constructContentAuditConfig(asAt: number, startedAt: number, columnConf
         emptyLineCount: undefined,
         invalidFieldLengthCount: undefined,
         isComplete,
+        issueCount: undefined, // No parser reads these items, so there are no records one could fail to read.
+        issues: [],
         lineCount: undefined,
         recordCount,
+        replacementCharacterCount: undefined, // No text is decoded.
         sourceWaitDuration: undefined
     };
 }
