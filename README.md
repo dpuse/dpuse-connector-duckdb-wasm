@@ -14,15 +14,9 @@ Stores data views for investigation in a DuckDB database saved in the browser (O
 
 ## About DPUse
 
-DPUse (Data Positioning & Use) is a browser-based app that helps you prepare your data for use in two main steps: Sourcing and Contextualising. Once your data is contextualised, Presentations and Cookbooks give you two ways to put it to use.
+DPUse (Data Positioning & Use) is a browser-based app that gathers your data and puts it in context. You can then explore it through ready-made presentations or follow recipes to build your own data apps.
 
-**Sourcing** uses Connectors to link to applications, databases, file stores, and curated datasets. These Connections help you set up tabular Data Views from your sources.
-
-**Contextualising** maps events from your Data Views to detailed Context Models. These models give the DPUse Engine the structure it needs to create clear transactions, facts, or observations.
-
-**Presentations** use ready-made Presenters to show your contextualised data in a meaningful way as soon as it's ready.
-
-**Cookbooks** of Recipes guide you in building Data Apps, and additional Presenters, with your contextualised data using your preferred tools.
+Read more in [About DPUse](https://www.dpuse.app/guide/getting-started/what-is-dpuse).
 
 ## Introduction
 
@@ -77,7 +71,7 @@ cd dpuse-connector-duckdb-wasm
 npm install
 ```
 
-_Requires [Node.js](https://nodejs.org/) 24 or later, [npm](https://www.npmjs.com/) 12 or later, and [TypeScript](https://www.typescriptlang.org/) 6.0.3 or a later 6.0 release. Later versions, including TypeScript 7, are not supported yet._
+_Requires [Node.js](https://nodejs.org/) 26 or later, [npm](https://www.npmjs.com/) 12 or later, and [TypeScript](https://www.typescriptlang.org/) 6.0.3 or a later 6.0 release. Later versions, including TypeScript 7, are not supported yet._
 
 This repository is managed using the common set of actions provided by [@dpuse/dpuse-development](https://github.com/dpuse/dpuse-development). See the `scripts` block in [package.json](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/package.json) for details.
 
@@ -97,19 +91,15 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 | Dependency                                                   |     Version     | License(s) | Document                                                                      |
 | :----------------------------------------------------------- | :-------------: | :--------- | :---------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.262     | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.262-LICENSE.txt)         |
 | [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) | 1.33.1-dev110.0 | MIT        | [LICENSE](licenses/downloads/@duckdb/duckdb-wasm@1.33.1-dev110.0-LICENSE.txt) |
 | [apache-arrow](https://github.com/apache/arrow)              |     17.0.0      | Apache-2.0 | [LICENSE](licenses/downloads/apache-arrow@17.0.0-LICENSE.txt)                 |
 | [flatbuffers](https://github.com/google/flatbuffers)         |    24.12.23     | Apache-2.0 | [LICENSE](licenses/downloads/flatbuffers@24.12.23-LICENSE.txt)                |
 | [tslib](https://github.com/Microsoft/tslib)                  |      2.8.1      | 0BSD       | [LICENSE](licenses/downloads/tslib@2.8.1-LICENSE.txt)                         |
-| [valibot](https://github.com/open-circle/valibot)            |      1.5.0      | MIT        | [LICENSE](licenses/downloads/valibot@1.5.0-LICENSE.txt)                       |
 
 ### Dependency Tree
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.262 — this month: 2026-12-02
-    - **[valibot](https://github.com/open-circle/valibot)** 1.5.0 — 2 mths ago: 2026-09-09
 - **[@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm)** 1.33.1-dev110.0 — 1 mth ago: 2026-10-22
     - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
 - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
