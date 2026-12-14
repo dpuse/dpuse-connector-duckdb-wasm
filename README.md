@@ -36,8 +36,10 @@ This connector is a Bidirectional connector that supports both read and write ac
 | :---------------------------- | :-------: |
 | Audit Object Content          |     ✓     |
 | Close Store                   |     ✓     |
+| Create Folder                 |           |
 | Create Object                 |           |
 | Describe Connection           |           |
+| Drop Folder                   |           |
 | Drop Object                   |     ✓     |
 | Find Object                   |     ✓     |
 | Get Info                      |           |
@@ -52,8 +54,10 @@ This connector is a Bidirectional connector that supports both read and write ac
 | Preview Object                |     ✓     |
 | Query Records                 |     ✓     |
 | Remove Records                |           |
+| Rename Node                   |           |
 | Retrieve Records              |     ✓     |
 | Upsert Records                |           |
+| Write Object Content          |           |
 
 <!-- SUPPORTED_ACTIONS_END -->
 
@@ -91,15 +95,19 @@ License data is updated each time `npm run document` is run, using [CycloneDX](h
 
 | Dependency                                                   |     Version     | License(s) | Document                                                                      |
 | :----------------------------------------------------------- | :-------------: | :--------- | :---------------------------------------------------------------------------- |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.276     | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.276-LICENSE.txt)         |
 | [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) | 1.33.1-dev110.0 | MIT        | [LICENSE](licenses/downloads/@duckdb/duckdb-wasm@1.33.1-dev110.0-LICENSE.txt) |
 | [apache-arrow](https://github.com/apache/arrow)              |     17.0.0      | Apache-2.0 | [LICENSE](licenses/downloads/apache-arrow@17.0.0-LICENSE.txt)                 |
 | [flatbuffers](https://github.com/google/flatbuffers)         |    24.12.23     | Apache-2.0 | [LICENSE](licenses/downloads/flatbuffers@24.12.23-LICENSE.txt)                |
 | [tslib](https://github.com/Microsoft/tslib)                  |      2.8.1      | 0BSD       | [LICENSE](licenses/downloads/tslib@2.8.1-LICENSE.txt)                         |
+| [valibot](https://github.com/open-circle/valibot)            |      1.6.0      | MIT        | [LICENSE](licenses/downloads/valibot@1.6.0-LICENSE.txt)                       |
 
 ### Dependency Tree
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.276 — this month: 2026-12-14
+    - **[valibot](https://github.com/open-circle/valibot)** 1.6.0 — this month: 2026-12-04
 - **[@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm)** 1.33.1-dev110.0 — 1 mth ago: 2026-10-22
     - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
 - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 28 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗
@@ -121,7 +129,7 @@ _Note: Sonda's Vite reports currently exclude CSS files, since Vite does not gen
 | **All 3 files**                                                       | 33.2&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;8.3&nbsp;MB                                                 |
 | **dist/duckdb-base.wasm**                                             | 32.2&nbsp;MB&nbsp;·&nbsp;gzip&nbsp;8.1&nbsp;MB&nbsp;·&nbsp;96.9%&nbsp;of&nbsp;the&nbsp;build   |
 | **dist/duckdb-browser-base.worker.js**                                | 777.7&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;191.9&nbsp;kB&nbsp;·&nbsp;2.3%&nbsp;of&nbsp;the&nbsp;build |
-| **dist/dpuse-connector-duckdb-wasm.es.js**                            | 272.0&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;58.3&nbsp;kB&nbsp;·&nbsp;0.8%&nbsp;of&nbsp;the&nbsp;build  |
+| **dist/dpuse-connector-duckdb-wasm.es.js**                            | 272.0&nbsp;kB&nbsp;·&nbsp;gzip&nbsp;58.4&nbsp;kB&nbsp;·&nbsp;0.8%&nbsp;of&nbsp;the&nbsp;build  |
 | &nbsp;&nbsp;&nbsp;&nbsp;apache-arrow → ipc/reader.mjs + 84 more       | `██████████████░░░░░░`&nbsp;67.7%&nbsp;·&nbsp;184.2&nbsp;kB                                    |
 | &nbsp;&nbsp;&nbsp;&nbsp;@duckdb/duckdb-wasm → dist/duckdb-browser.mjs | `██░░░░░░░░░░░░░░░░░░`&nbsp;9.0%&nbsp;·&nbsp;24.4&nbsp;kB                                      |
 | &nbsp;&nbsp;&nbsp;&nbsp;src → index.ts + 1 more                       | `██░░░░░░░░░░░░░░░░░░`&nbsp;8.7%&nbsp;·&nbsp;23.6&nbsp;kB                                      |
