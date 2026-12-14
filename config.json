@@ -29,8 +29,10 @@
             "maxConnectionCount": 1
         }
     },
+    "isAvailableToGuests": true,
     "itemTypeId": "table",
     "lastUpdatedAt": null,
+    "proxyHosts": [],
     "status": null,
     "statusId": "alpha",
     "typeId": "connector",
