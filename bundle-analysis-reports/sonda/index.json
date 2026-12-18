@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "0.14.0",
-    "generatedAt": "2026-12-14T17:25:37.989Z",
+    "generatedAt": "2026-12-18T15:40:46.154Z",
     "integration": "vite",
     "sources": false,
     "gzip": true,
@@ -21,8 +21,8 @@
       "name": "[unassigned]",
       "type": "other",
       "format": "other",
-      "uncompressed": 17318,
-      "gzip": 651,
+      "uncompressed": 17273,
+      "gzip": 642,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -30,8 +30,8 @@
       "kind": "asset",
       "name": "dist/dpuse-connector-duckdb-wasm.es.js",
       "type": "script",
-      "uncompressed": 278577,
-      "gzip": 59755,
+      "uncompressed": 277719,
+      "gzip": 59431,
       "brotli": 0
     },
     {
@@ -39,15 +39,15 @@
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 77113
+      "uncompressed": 79758
     },
     {
       "kind": "chunk",
       "name": "node_modules/@dpuse/dpuse-shared/dist/dpuse-shared.es.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 10974,
-      "gzip": 2544,
+      "uncompressed": 10744,
+      "gzip": 2498,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -63,8 +63,8 @@
       "name": "node_modules/@duckdb/duckdb-wasm/dist/duckdb-browser.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 24964,
-      "gzip": 4841,
+      "uncompressed": 24803,
+      "gzip": 4796,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -262,8 +262,8 @@
       "name": "node_modules/apache-arrow/data.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 8814,
-      "gzip": 1456,
+      "uncompressed": 8812,
+      "gzip": 1454,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -279,8 +279,8 @@
       "name": "node_modules/apache-arrow/enum.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2022,
-      "gzip": 478,
+      "uncompressed": 2010,
+      "gzip": 473,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -321,7 +321,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 495,
-      "gzip": 190,
+      "gzip": 189,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -337,8 +337,8 @@
       "name": "node_modules/apache-arrow/fb/body-compression-method.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 61,
-      "gzip": 57,
+      "uncompressed": 55,
+      "gzip": 53,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -355,7 +355,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 1008,
-      "gzip": 296,
+      "gzip": 295,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -389,7 +389,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 393,
-      "gzip": 161,
+      "gzip": 158,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -405,8 +405,8 @@
       "name": "node_modules/apache-arrow/fb/compression-type.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 95,
-      "gzip": 75,
+      "uncompressed": 89,
+      "gzip": 71,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -422,8 +422,8 @@
       "name": "node_modules/apache-arrow/fb/date-unit.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 97,
-      "gzip": 77,
+      "uncompressed": 89,
+      "gzip": 71,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -439,7 +439,7 @@
       "name": "node_modules/apache-arrow/fb/date.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 735,
+      "uncompressed": 733,
       "gzip": 251,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -474,7 +474,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 1044,
-      "gzip": 303,
+      "gzip": 302,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -507,8 +507,8 @@
       "name": "node_modules/apache-arrow/fb/dictionary-kind.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 73,
-      "gzip": 64,
+      "uncompressed": 67,
+      "gzip": 59,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -525,7 +525,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 761,
-      "gzip": 253,
+      "gzip": 254,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -541,8 +541,8 @@
       "name": "node_modules/apache-arrow/fb/endianness.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 83,
-      "gzip": 70,
+      "uncompressed": 77,
+      "gzip": 64,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -575,8 +575,8 @@
       "name": "node_modules/apache-arrow/fb/field.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2497,
-      "gzip": 495,
+      "uncompressed": 2498,
+      "gzip": 497,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -643,7 +643,7 @@
       "name": "node_modules/apache-arrow/fb/footer.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2377,
+      "uncompressed": 2378,
       "gzip": 479,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -661,7 +661,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 907,
-      "gzip": 281,
+      "gzip": 280,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -677,8 +677,8 @@
       "name": "node_modules/apache-arrow/fb/interval-unit.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 149,
-      "gzip": 93,
+      "uncompressed": 143,
+      "gzip": 89,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -711,7 +711,7 @@
       "name": "node_modules/apache-arrow/fb/key-value.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 925,
+      "uncompressed": 926,
       "gzip": 270,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -770,7 +770,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 534,
-      "gzip": 187,
+      "gzip": 188,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -803,8 +803,8 @@
       "name": "node_modules/apache-arrow/fb/message-header.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 235,
-      "gzip": 119,
+      "uncompressed": 229,
+      "gzip": 114,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -820,7 +820,7 @@
       "name": "node_modules/apache-arrow/fb/message.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2092,
+      "uncompressed": 2093,
       "gzip": 505,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -837,8 +837,8 @@
       "name": "node_modules/apache-arrow/fb/metadata-version.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 135,
-      "gzip": 85,
+      "uncompressed": 129,
+      "gzip": 77,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -855,7 +855,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 534,
-      "gzip": 187,
+      "gzip": 188,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -871,8 +871,8 @@
       "name": "node_modules/apache-arrow/fb/precision.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 115,
-      "gzip": 80,
+      "uncompressed": 109,
+      "gzip": 76,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -889,7 +889,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 1654,
-      "gzip": 377,
+      "gzip": 375,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -912,8 +912,8 @@
       "name": "node_modules/apache-arrow/fb/schema.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2619,
-      "gzip": 510,
+      "uncompressed": 2620,
+      "gzip": 509,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1002,8 +1002,8 @@
       "name": "node_modules/apache-arrow/fb/time-unit.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 175,
-      "gzip": 89,
+      "uncompressed": 169,
+      "gzip": 85,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1053,8 +1053,8 @@
       "name": "node_modules/apache-arrow/fb/type.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 746,
-      "gzip": 250,
+      "uncompressed": 740,
+      "gzip": 245,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1070,8 +1070,8 @@
       "name": "node_modules/apache-arrow/fb/union-mode.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 89,
-      "gzip": 70,
+      "uncompressed": 83,
+      "gzip": 64,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1121,8 +1121,8 @@
       "name": "node_modules/apache-arrow/io/adapters.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 4326,
-      "gzip": 1032,
+      "uncompressed": 4323,
+      "gzip": 1031,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1139,7 +1139,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2515,
-      "gzip": 578,
+      "gzip": 576,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1156,7 +1156,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2492,
-      "gzip": 558,
+      "gzip": 555,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1172,8 +1172,8 @@
       "name": "node_modules/apache-arrow/io/stream.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 3229,
-      "gzip": 651,
+      "uncompressed": 3228,
+      "gzip": 645,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1217,8 +1217,8 @@
       "name": "node_modules/apache-arrow/ipc/message.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 4773,
-      "gzip": 1028,
+      "uncompressed": 4764,
+      "gzip": 1023,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1251,8 +1251,8 @@
       "name": "node_modules/apache-arrow/ipc/metadata/json.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2901,
-      "gzip": 777,
+      "uncompressed": 2861,
+      "gzip": 775,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1268,8 +1268,8 @@
       "name": "node_modules/apache-arrow/ipc/metadata/message.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 8606,
-      "gzip": 1934,
+      "uncompressed": 8542,
+      "gzip": 1885,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1285,8 +1285,8 @@
       "name": "node_modules/apache-arrow/ipc/reader.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 12709,
-      "gzip": 2017,
+      "uncompressed": 12704,
+      "gzip": 2006,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1303,7 +1303,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 97,
-      "gzip": 82,
+      "gzip": 81,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1319,8 +1319,8 @@
       "name": "node_modules/apache-arrow/ipc/writer.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 5886,
-      "gzip": 1413,
+      "uncompressed": 5885,
+      "gzip": 1414,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1354,7 +1354,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2079,
-      "gzip": 615,
+      "gzip": 611,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1371,7 +1371,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2132,
-      "gzip": 610,
+      "gzip": 606,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1404,8 +1404,8 @@
       "name": "node_modules/apache-arrow/table.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 4061,
-      "gzip": 1138,
+      "uncompressed": 4050,
+      "gzip": 1136,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1421,8 +1421,8 @@
       "name": "node_modules/apache-arrow/type.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 11698,
-      "gzip": 1811,
+      "uncompressed": 11695,
+      "gzip": 1793,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1439,7 +1439,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 223,
-      "gzip": 134,
+      "gzip": 135,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1455,7 +1455,7 @@
       "name": "node_modules/apache-arrow/util/bit.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 1774,
+      "uncompressed": 1773,
       "gzip": 567,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -1473,7 +1473,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3320,
-      "gzip": 875,
+      "gzip": 869,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1490,7 +1490,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3126,
-      "gzip": 857,
+      "gzip": 854,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1507,7 +1507,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 1949,
-      "gzip": 598,
+      "gzip": 600,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1541,7 +1541,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 6548,
-      "gzip": 1011,
+      "gzip": 1008,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1558,7 +1558,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 748,
-      "gzip": 311,
+      "gzip": 307,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1575,7 +1575,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 514,
-      "gzip": 228,
+      "gzip": 227,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1592,7 +1592,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 1001,
-      "gzip": 421,
+      "gzip": 422,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1626,7 +1626,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2261,
-      "gzip": 632,
+      "gzip": 627,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1642,8 +1642,8 @@
       "name": "node_modules/apache-arrow/vector.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 5740,
-      "gzip": 1359,
+      "uncompressed": 5707,
+      "gzip": 1350,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1659,8 +1659,8 @@
       "name": "node_modules/apache-arrow/visitor.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 7540,
-      "gzip": 1096,
+      "uncompressed": 7538,
+      "gzip": 1095,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1683,7 +1683,7 @@
       "name": "node_modules/apache-arrow/visitor/get.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 4910,
+      "uncompressed": 4909,
       "gzip": 976,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
@@ -1701,7 +1701,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2367,
-      "gzip": 464,
+      "gzip": 465,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1748,8 +1748,8 @@
       "name": "node_modules/apache-arrow/visitor/set.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 5946,
-      "gzip": 1120,
+      "uncompressed": 5945,
+      "gzip": 1118,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1766,7 +1766,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 2349,
-      "gzip": 572,
+      "gzip": 570,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1783,7 +1783,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3909,
-      "gzip": 591,
+      "gzip": 593,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1800,7 +1800,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3252,
-      "gzip": 920,
+      "gzip": 916,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1816,8 +1816,8 @@
       "name": "node_modules/apache-arrow/visitor/vectorloader.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 6537,
-      "gzip": 798,
+      "uncompressed": 6536,
+      "gzip": 796,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1851,7 +1851,7 @@
       "type": "script",
       "format": "esm",
       "uncompressed": 3430,
-      "gzip": 747,
+      "gzip": 745,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1874,8 +1874,8 @@
       "name": "node_modules/flatbuffers/mjs/encoding.js",
       "type": "script",
       "format": "esm",
-      "uncompressed": 109,
-      "gzip": 77,
+      "uncompressed": 103,
+      "gzip": 72,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1915,8 +1915,8 @@
       "name": "node_modules/tslib/tslib.es6.mjs",
       "type": "script",
       "format": "esm",
-      "uncompressed": 2513,
-      "gzip": 667,
+      "uncompressed": 2502,
+      "gzip": 663,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1932,8 +1932,8 @@
       "name": "src/duckdbSql.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 10538,
-      "gzip": 2399,
+      "uncompressed": 10417,
+      "gzip": 2389,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     },
@@ -1949,8 +1949,8 @@
       "name": "src/index.ts",
       "type": "script",
       "format": "esm",
-      "uncompressed": 13609,
-      "gzip": 3394,
+      "uncompressed": 13586,
+      "gzip": 3404,
       "brotli": 0,
       "parent": "dist/dpuse-connector-duckdb-wasm.es.js"
     }
