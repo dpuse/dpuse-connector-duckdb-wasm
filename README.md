@@ -93,20 +93,20 @@ Every release is listed on the [Releases](https://github.com/dpuse/dpuse-connect
 
 License data is updated each time `npm run document` is run, using [CycloneDX](https://github.com/CycloneDX/cyclonedx-node-npm). The following table lists every package whose code, styles or assets are included in this project's build, as recorded by the build itself. Modules loaded at run time are not included; each documents its own. These dependencies have been checked and confirmed to use 0BSD, Apache-2.0, or MIT, all of which allow commercial use. All are used as published. Where the build has to adjust a dependency so it can be bundled, the adjustment only affects how its files are located and loaded, never what the code does. Developers cloning this repository should independently verify development dependencies.
 
-| Dependency                                                   |     Version     | License(s) | Document                                                                      |
-| :----------------------------------------------------------- | :-------------: | :--------- | :---------------------------------------------------------------------------- |
-| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.280     | MIT        | [LICENSE](licenses/downloads/@dpuse/dpuse-shared@1.0.280-LICENSE.txt)         |
-| [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) | 1.33.1-dev110.0 | MIT        | [LICENSE](licenses/downloads/@duckdb/duckdb-wasm@1.33.1-dev110.0-LICENSE.txt) |
-| [apache-arrow](https://github.com/apache/arrow)              |     17.0.0      | Apache-2.0 | [LICENSE](licenses/downloads/apache-arrow@17.0.0-LICENSE.txt)                 |
-| [flatbuffers](https://github.com/google/flatbuffers)         |    24.12.23     | Apache-2.0 | [LICENSE](licenses/downloads/flatbuffers@24.12.23-LICENSE.txt)                |
-| [tslib](https://github.com/Microsoft/tslib)                  |      2.8.1      | 0BSD       | [LICENSE](licenses/downloads/tslib@2.8.1-LICENSE.txt)                         |
-| [valibot](https://github.com/open-circle/valibot)            |      1.6.0      | MIT        | [LICENSE](licenses/downloads/valibot@1.6.0-LICENSE.txt)                       |
+| Dependency                                                   |     Version     | License(s) | Document                                                                                                                                     |
+| :----------------------------------------------------------- | :-------------: | :--------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| [@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared) |     1.0.282     | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/@dpuse/dpuse-shared@1.0.282-LICENSE.txt)         |
+| [@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm) | 1.33.1-dev110.0 | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/@duckdb/duckdb-wasm@1.33.1-dev110.0-LICENSE.txt) |
+| [apache-arrow](https://github.com/apache/arrow)              |     17.0.0      | Apache-2.0 | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/apache-arrow@17.0.0-LICENSE.txt)                 |
+| [flatbuffers](https://github.com/google/flatbuffers)         |    24.12.23     | Apache-2.0 | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/flatbuffers@24.12.23-LICENSE.txt)                |
+| [tslib](https://github.com/Microsoft/tslib)                  |      2.8.1      | 0BSD       | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/tslib@2.8.1-LICENSE.txt)                         |
+| [valibot](https://github.com/open-circle/valibot)            |      1.6.0      | MIT        | [LICENSE](https://github.com/dpuse/dpuse-connector-duckdb-wasm/blob/main/licenses/downloads/valibot@1.6.0-LICENSE.txt)                       |
 
 ### Dependency Tree
 
 The dependency tree below shows how each package in the table above is reached — direct and transitive — along with its installed version, release date, and update status. A package that does not ship itself, such as one whose parts are bundled separately, is left out and what ships beneath it is shown in its place. Packages flagged ❗ have a newer version available; ⚠️ indicates a package that hasn't been updated in the last 6 months or longer. Neither flag necessarily indicates a problem: we let new releases stabilise before upgrading, and some packages are mature and stable (have limited or no dependencies), so they require no active development.
 
-- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.280 — this month: 2026-12-17
+- **[@dpuse/dpuse-shared](https://github.com/dpuse/dpuse-shared)** 1.0.282 — this month: 2026-12-19
     - **[valibot](https://github.com/open-circle/valibot)** 1.6.0 — this month: 2026-12-04
 - **[@duckdb/duckdb-wasm](https://github.com/duckdb/duckdb-wasm)** 1.33.1-dev110.0 — 1 mth ago: 2026-10-22
     - **[apache-arrow](https://github.com/apache/arrow)** 17.0.0 — 29 mths ago: 2024-07-16 ⚠️ → latest: 21.2.0 — 4 mths ago: 2026-07-21 ❗

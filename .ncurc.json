@@ -1,1 +1,1 @@
-{ "reject": ["typescript", "@duckdb/duckdb-wasm", "apache-arrow"] }
+{ "peer": true, "reject": ["typescript", "@duckdb/duckdb-wasm", "apache-arrow"] }

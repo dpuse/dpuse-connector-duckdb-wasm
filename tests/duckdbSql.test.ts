@@ -203,5 +203,5 @@ function describeRows(table: Table): string[] {
 }
 
 function stringifyBigInt(_key: string, value: unknown): unknown {
-    return typeof value === 'bigint' ? `${value.toString()}n` : value;
+    return typeof value === 'bigint' ? `${String(value)}n` : value;
 }
