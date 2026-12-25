@@ -3,7 +3,8 @@ import { Bool, DateDay, Float64, Int64, makeData, makeVector, Table, TimeMillise
 
 // ── DPUse Framework
 import { resolveStorePath } from '@dpuse/dpuse-shared';
-import type { DataSubtypeId, DataTypeId, ObjectColumnConfig, QueryAggregate, QueryFilter, QueryRecordsOptions, QuerySort, StoreRecord } from '@dpuse/dpuse-shared';
+import type { ArrowColumn, ArrowTypeId, DataSubtypeId, DataTypeId, ObjectColumnConfig, QueryAggregate, QueryFilter } from '@dpuse/dpuse-shared';
+import type { QueryRecordsOptions, QuerySort, StoreRecord } from '@dpuse/dpuse-shared';
 import type { StoreChunk, StoreColumnChunk, StorePackedNumberColumn, StoreValue } from '@dpuse/dpuse-shared';
 
 // ── Types ────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -219,10 +220,11 @@ function constructArrowVectors(records: StoreRecord[], storedColumns: StoredColu
 
 // A chunk that came as columns needs no rearranging: each column's values are read down its own list. A column of
 // decimal numbers that came as a packed block is already as Arrow keeps it, so the block is the column, with no value
-// read or copied.
+// read or copied. So is any column the source's parser made as Arrow keeps it.
 function constructArrowVectorsFromColumns({ columns, recordCount }: StoreColumnChunk, storedColumns: StoredColumn[]): Vector[] {
     return storedColumns.map((storedColumn, columnIndex) => {
         const column = columns[columnIndex] ?? [];
+        if (!Array.isArray(column) && column.typeId === 'arrow') return constructArrowColumnVector(column, storedColumn, recordCount);
         if (!Array.isArray(column) && storedColumn.dataTypeId === 'numeric' && !isWholeNumberColumn(storedColumn)) {
             return makeVector(makeData({ data: column.values, length: recordCount, nullBitmap: column.validity, nullCount: column.nullCount, type: new Float64() }));
         }
@@ -236,6 +238,47 @@ function constructArrowVectorsFromColumns({ columns, recordCount }: StoreColumnC
         }
         return builder.finish(recordCount - builder.presentCount);
     });
+}
+
+// An Arrow column's blocks as the column. They are appended to the table as they are, so a column in any Arrow type but
+// the one its column in the table takes is refused, because DuckDB would misread its values or cast every one.
+function constructArrowColumnVector(column: ArrowColumn, storedColumn: StoredColumn, length: number): Vector {
+    const { nullCount, validity: nullBitmap } = column;
+    if (column.arrowTypeId !== resolveArrowTypeId(storedColumn)) {
+        throw new Error(`An Arrow column of type '${column.arrowTypeId}' does not fit a column of type '${resolveColumnType(storedColumn)}'.`);
+    }
+    switch (column.arrowTypeId) {
+        case 'bool':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new Bool() }));
+        case 'dateDay':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new DateDay() }));
+        case 'float64':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new Float64() }));
+        case 'int64':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new Int64() }));
+        case 'timeMillisecond':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new TimeMillisecond() }));
+        case 'timestampMillisecond':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new TimestampMillisecond() }));
+        case 'utf-8':
+            return makeVector(makeData({ data: column.data, length, nullBitmap, nullCount, type: new Utf8(), valueOffsets: column.valueOffsets }));
+    }
+}
+
+// The Arrow type a column's values go into the table as, which is the one 'constructColumnBuilder' builds.
+function resolveArrowTypeId(storedColumn: StoredColumn): ArrowTypeId {
+    switch (storedColumn.dataTypeId) {
+        case 'boolean':
+            return 'bool';
+        case 'numeric':
+            return isWholeNumberColumn(storedColumn) ? 'int64' : 'float64';
+        case 'temporal':
+            if (storedColumn.dataSubtypeId === 'date') return 'dateDay';
+            return storedColumn.dataSubtypeId === 'time' ? 'timeMillisecond' : 'timestampMillisecond';
+        case 'string':
+        case 'unknown':
+            return 'utf-8';
+    }
 }
 
 // A packed number as a value, for a column the store does not keep as decimal numbers.

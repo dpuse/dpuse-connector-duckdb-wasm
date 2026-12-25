@@ -3,7 +3,7 @@ import type { Table } from 'apache-arrow';
 import { describe, expect, it } from 'vitest';
 
 // ── DPUse Framework
-import type { QueryRecordsOptions } from '@dpuse/dpuse-shared';
+import type { ArrowColumn, QueryRecordsOptions } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { constructArrowTable, constructCreateTableSql, constructStoreQuery } from '@/duckdbSql';
@@ -116,6 +116,50 @@ describe('constructArrowTable packed numbers', () => {
         expect(describeRows(packedTable)).toEqual(describeRows(recordTable));
         expect(packedTable.getChildAt(0)?.nullCount).toBe(2);
         expect(numbers.map((_, rowIndex): unknown => textTable.getChildAt(0)?.get(rowIndex))).toEqual(['1.5', null, '-2', null, '0', '1e+300']);
+    });
+});
+
+describe('constructArrowTable Arrow columns', () => {
+    const presence = { nullCount: 1, typeId: 'arrow' as const, validity: new Uint8Array([0b101]) };
+
+    it('takes a column the parser made as Arrow keeps it as the column, and gives the same table as its values record by record', () => {
+        const storedColumns: StoredColumn[] = [
+            { dataSubtypeId: undefined, dataTypeId: 'string' },
+            { dataSubtypeId: undefined, dataTypeId: 'boolean' },
+            { dataSubtypeId: 'decimal', dataTypeId: 'numeric' },
+            { dataSubtypeId: 'bigint', dataTypeId: 'numeric' },
+            { dataSubtypeId: 'date', dataTypeId: 'temporal' },
+            { dataSubtypeId: 'time', dataTypeId: 'temporal' },
+            { dataSubtypeId: 'dateTime', dataTypeId: 'temporal' }
+        ];
+        const moment = new Date('2024-03-01T12:00:00Z');
+        const records = [
+            ['café', true, 1.5, 7n, moment, moment, moment],
+            [null, null, null, null, null, null, null],
+            ['ab', false, 2, 9_007_199_254_740_993n, new Date(-1000), new Date(-1000), new Date(-1000)]
+        ];
+        const columns: ArrowColumn[] = [
+            { ...presence, arrowTypeId: 'utf-8', data: new TextEncoder().encode('caféab'), valueOffsets: new Int32Array([0, 5, 5, 7]) },
+            { ...presence, arrowTypeId: 'bool', data: new Uint8Array([0b001]) },
+            { ...presence, arrowTypeId: 'float64', data: new Float64Array([1.5, 0, 2]) },
+            { ...presence, arrowTypeId: 'int64', data: new BigInt64Array([7n, 0n, 9_007_199_254_740_993n]) },
+            { ...presence, arrowTypeId: 'dateDay', data: new Int32Array([19_783, 0, -1]) },
+            { ...presence, arrowTypeId: 'timeMillisecond', data: new Int32Array([43_200_000, 0, 86_399_000]) },
+            { ...presence, arrowTypeId: 'timestampMillisecond', data: new BigInt64Array([1_709_294_400_000n, 0n, -1000n]) }
+        ];
+
+        const recordTable = constructArrowTable(records, storedColumns);
+        const arrowTable = constructArrowTable({ columns, recordCount: 3 }, storedColumns);
+
+        expect(describeRows(arrowTable)).toEqual(describeRows(recordTable));
+        expect(storedColumns.map((_, columnIndex) => arrowTable.getChildAt(columnIndex)?.nullCount)).toEqual(storedColumns.map(() => 1));
+        expect(storedColumns.map((_, columnIndex) => String(arrowTable.getChildAt(columnIndex)?.type))).toEqual(storedColumns.map((_, columnIndex) => String(recordTable.getChildAt(columnIndex)?.type)));
+    });
+
+    it('refuses a column in another Arrow type than its column in the table takes', () => {
+        const column: ArrowColumn = { ...presence, arrowTypeId: 'float64', data: new Float64Array([1.5, 0, 2]) };
+
+        expect(() => constructArrowTable({ columns: [column], recordCount: 3 }, [{ dataSubtypeId: 'integer', dataTypeId: 'numeric' }])).toThrow("An Arrow column of type 'float64' does not fit a column of type 'BIGINT'.");
     });
 });
 

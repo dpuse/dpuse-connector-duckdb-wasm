@@ -123,7 +123,7 @@ const workerScriptURLPolicy = createWorkerScriptURLPolicy();
 export class Connector implements ConnectorInterface {
     private readonly connectorUtilities: ConnectorUtilities;
     private readonly toolConfigs;
-    readonly storeChunkLayoutId = 'packedColumns'; // DuckDB keeps its data by column, so a load's chunks come as columns and need no rearranging, with decimal numbers packed as Arrow keeps them.
+    readonly storeChunkLayoutId = 'arrowColumns'; // DuckDB keeps its data by column, so a load's chunks come as columns and need no rearranging, each as Arrow keeps it when the source's parser can make it so.
     openStoreState: OpenStore | undefined;
     pendingCloseStore: Promise<void> | undefined;
     pendingOpenStore: Promise<OpenStoreResult> | undefined;

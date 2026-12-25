@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // ── DPUse Framework
 import { findStoreErrorId } from '@dpuse/dpuse-shared';
-import type { ConnectorUtilities, StoreRecord } from '@dpuse/dpuse-shared';
+import type { ConnectorUtilities, RetrieveRecordsChunk, RetrieveRecordsSummary, StoreRecord } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { Connector } from '@/index';
@@ -543,11 +543,11 @@ function eventTable(): FakeTable {
     };
 }
 
-async function collectRetrieval(retrieval: AsyncGenerator<{ records: unknown }, { recordCount: number }>): Promise<{ chunks: StoreRecord[][]; summary: { recordCount: number } }> {
+async function collectRetrieval(retrieval: AsyncGenerator<RetrieveRecordsChunk, RetrieveRecordsSummary>): Promise<{ chunks: StoreRecord[][]; summary: RetrieveRecordsSummary }> {
     const chunks: StoreRecord[][] = [];
     for (;;) {
         const next = await retrieval.next();
         if (next.done === true) return { chunks, summary: next.value };
-        chunks.push(next.value.records as StoreRecord[]);
+        if (next.value.typeId === 'storeRecordArray') chunks.push(next.value.records); // A store hands over the records it holds, already typed.
     }
 }
