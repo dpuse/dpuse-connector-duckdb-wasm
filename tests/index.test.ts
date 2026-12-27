@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // ── DPUse Framework
 import { findStoreErrorId } from '@dpuse/dpuse-shared';
-import type { ConnectorUtilities, RetrieveRecordsChunk, RetrieveRecordsSummary, StoreRecord } from '@dpuse/dpuse-shared';
+import type { RetrieveRecordsChunk, RetrieveRecordsSummary, StoreRecord } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import { Connector } from '@/index';
@@ -43,6 +43,14 @@ vi.mock('@duckdb/duckdb-wasm', () => ({
     },
     DuckDBAccessMode: { READ_WRITE: 2 },
     VoidLogger: vi.fn()
+}));
+
+// The shared reader library is loaded from its URL in the app. Here the helper that builds a connector says what the
+// library holds.
+const readerShared = vi.hoisted((): { current: object } => ({ current: {} }));
+vi.mock('@dpuse/dpuse-shared', async (importOriginal) => ({
+    ...(await importOriginal<object>()),
+    loadReaderShared: vi.fn(() => Promise.resolve(readerShared.current))
 }));
 
 // ── Constants ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -483,7 +491,8 @@ function constructFakeConnector(databases: FakeDatabases): {
     const auditRecords = vi.fn();
     const constructColumnAuditor = vi.fn(() => ({ auditRecords, completeAudit: () => ({ columnConfigs: ['audited'], hasHeaders: false }) }));
     const inferDataTypes = vi.fn(() => ({ columnConfigs: ['inferred'], hasHeaders: false }));
-    const connector = new Connector({ constructColumnAuditor, inferDataTypes } as unknown as ConnectorUtilities, []);
+    readerShared.current = { constructColumnAuditor, inferDataTypes };
+    const connector = new Connector({} as never, []);
     connector.openStoreState = { attachedDatabases: new Map(), connection, database: { connect, registerOPFSFileName } } as never;
     return { auditRecords, closeReadConnection, connector, constructColumnAuditor, inferDataTypes, registerOPFSFileName };
 }

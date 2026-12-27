@@ -41,7 +41,7 @@ import type {
     StoreRecord,
     ToolConfig
 } from '@dpuse/dpuse-shared';
-import { ConnectorError, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
+import { ConnectorError, loadReaderShared, normalizeToError, resolveRequestSignal } from '@dpuse/dpuse-shared';
 
 // ── Local Framework
 import {
@@ -156,7 +156,8 @@ export class Connector implements ConnectorInterface {
             const startedAt = performance.now();
             const openStore = await this.openStoreForReading();
             const sourceTable = await establishSourceTable(openStore, options.path);
-            const columnAuditor = this.connectorUtilities.constructColumnAuditor(false, constructDeclaredColumnConfigs(sourceTable.columnConfigs));
+            const { constructColumnAuditor } = await loadReaderShared(this.toolConfigs);
+            const columnAuditor = constructColumnAuditor(false, constructDeclaredColumnConfigs(sourceTable.columnConfigs));
             const countTable = await runStatement(openStore.connection, `SELECT count(*) FROM ${constructTableReference(options.path)}`, []);
             const totalRecordCount = Number(countTable.getChildAt(0)?.get(0) ?? 0);
             let recordCount = 0;
@@ -298,7 +299,8 @@ export class Connector implements ConnectorInterface {
             const totalCount = Number(countTable.getChildAt(0)?.get(0) ?? 0);
             const parsedRecords = records.map((record) => convertStoreRecordToParsedRecord(record));
             const isComplete = records.length === totalCount;
-            const { columnConfigs } = this.connectorUtilities.inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(sourceTable.columnConfigs), isComplete);
+            const { inferDataTypes } = await loadReaderShared(this.toolConfigs);
+            const { columnConfigs } = inferDataTypes(parsedRecords, false, constructDeclaredColumnConfigs(sourceTable.columnConfigs), isComplete);
             return {
                 contentAuditConfig: constructContentAuditConfig(asAt, startedAt, columnConfigs, records.length, isComplete),
                 readingConfig: constructReadingConfig(),
