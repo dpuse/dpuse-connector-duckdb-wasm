@@ -1,6 +1,6 @@
 {
     "name": "@dpuse/dpuse-connector-duckdb-wasm",
-    "version": "1.0.163",
+    "version": "1.0.164",
     "private": false,
     "description": "Stores data views for investigation in a DuckDB database saved in the browser (OPFS).",
     "license": "MIT",
@@ -72,7 +72,7 @@
         "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.17.0",
         "prettier": "^3.10.3",
-        "sonda": "^0.14.0",
+        "sonda": "^0.15.0",
         "typescript": "^6.0.3",
         "vite": "^8.4.6",
         "vite-plugin-dts": "^5.1.2",
